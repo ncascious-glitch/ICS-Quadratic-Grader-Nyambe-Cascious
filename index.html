@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quadratic Solver & Grading System</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: rgb(142, 142, 252);
+            margin: 80px;
+            font-size: 16px;
+
+        }
+        h1 {
+            text-align: center;
+            color: #000000;
+            font-family: roboto;
+            font-weight: bold;
+        }
+        section {
+            background: rgb(104, 215, 230);
+            padding: 28px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 5 6 16px rgba(0,0,0,0.1);
+            max-width: 680px;
+        }
+        label {
+            display: -webkit-box;
+            margin: 10px 0 5px;
+        }
+        input {
+            width: 100%;
+            padding: 9px;
+            margin-bottom: 9px;
+            border: 1px solid #bd8c8c;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .output {
+            margin-top: 15px;
+            background: #eef;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .solve-button {
+            background-color:#8282f3;;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quadratic Solver <br>& Grading System</h1>
+
+    <!-- Quadratic Solver Section -->
+    <section>
+        <h2>Quadratic Equation Solver</h2>
+        <label for="a">Enter a:</label>
+        <input type="number" id="a" placeholder="Coefficient a">
+        <label for="b">Enter b:</label>
+        <input type="number" id="b" placeholder="Coefficient b">
+        <label for="c">Enter c:</label>
+        <input type="number" id="c" placeholder="Coefficient c">
+        <button class="solve-button" onclick="solveQuadratic()">Solve</button>
+        <button onclick="resetQuadratic()">Reset</button>
+        <p class="error" id="quadError"></p>
+        <div class="output" id="quadOutput"></div>
+    </section>
+
+    <!-- Grading Section -->
+    <section>
+        <h2>Grading System</h2>
+        <label for="score">Enter Score (0–100):</label>
+        <input type="number" id="score" placeholder="Enter score">
+        <button onclick="checkGrade()">Get Grade</button>
+        <p class="error" id="gradeError"></p>
+        <div class="output" id="gradeOutput"></div>
+    </section>
+
+    <script>
+        // --- Quadratic Solver ---
+        function solveQuadratic() {
+            const a = parseFloat(document.getElementById("a").value);
+            const b = parseFloat(document.getElementById("b").value);
+            const c = parseFloat(document.getElementById("c").value);
+            const error = document.getElementById("quadError");
+            const output = document.getElementById("quadOutput");
+
+            error.textContent = "";
+            output.textContent = "";
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                error.textContent = "Please enter valid numbers for a, b, and c.";
+                return;
+            }
+            if (a === 0) {
+                error.textContent = "Coefficient 'a' cannot be 0.";
+                return;
+            }
+
+            const D = b*b - 4*a*c;
+            let result = `Discriminant (D) = ${D.toFixed(2)}<br>`;
+
+            if (D > 0) {
+                const root1 = (-b + Math.sqrt(D)) / (2*a);
+                const root2 = (-b - Math.sqrt(D)) / (2*a);
+                result += `Nature of roots: Two distinct real roots<br>`;
+                result += `Root 1 = ${root1.toFixed(2)}<br>Root 2 = ${root2.toFixed(2)}`;
+            } else if (D === 0) {
+                const root = -b / (2*a);
+                result += `Nature of roots: One real repeated root<br>`;
+                result += `Root = ${root.toFixed(2)}`;
+            } else {
+                const realPart = (-b / (2*a)).toFixed(2);
+                const imagPart = (Math.sqrt(-D) / (2*a)).toFixed(2);
+                result += `Nature of roots: Two complex conjugate roots<br>`;
+                result += `Root 1 = ${realPart} + ${imagPart}i<br>Root 2 = ${realPart} - ${imagPart}i`;
+            }
+
+            output.innerHTML = result;
+        }
+
+        function resetQuadratic() {
+            document.getElementById("a").value = "";
+            document.getElementById("b").value = "";
+            document.getElementById("c").value = "";
+            document.getElementById("quadError").textContent = "";
+            document.getElementById("quadOutput").innerHTML = "";
+        }
+
+        // --- Grading System ---
+        function checkGrade() {
+            const score = parseInt(document.getElementById("score").value);
+            const error = document.getElementById("gradeError");
+            const output = document.getElementById("gradeOutput");
+
+            error.textContent = "";
+            output.textContent = "";
+
+            if (isNaN(score)) {
+                error.textContent = "Please enter a valid number.";
+                return;
+            }
+            if (score < 0 || score > 100) {
+                error.textContent = "Score must be between 0 and 100.";
+                return;
+            }
+
+            let grade;
+            if (score >= 85) grade = "A+";
+            else if (score >= 75) grade = "A";
+            else if (score >= 65) grade = "B+";
+            else if (score >= 60) grade = "B";
+            else if (score >= 55) grade = "C+";
+            else if (score >= 50) grade = "C";
+            else grade = "D";
+
+            output.textContent = `Score ${score} → Grade ${grade}`;
+        }
+    </script>
+</body>
+</html>
