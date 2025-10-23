@@ -1,22 +1,30 @@
-# ICS-Quadratic-Grader-Nyambe-Cascious
- ICS-Quadratic-Grader-Cascious
+# Student Information
 
-A single-file web app built with HTML and JavaScript that:
-1. Solves quadratic equations (ax² + bx + c = 0)
-2. Converts a numeric score (0–100) into a letter grade
-  Features
-- Validates input values for both sections.
-- Displays discriminant and nature of roots.
-- Shows real or complex roots as needed.
-- Converts scores using the official grading scale.
+- *Name:* Cascious Nyambe 
+- *Student ID:* 202409245 
+- *Course:* ICT251 Web Technologies  
+- *Lecturer:* Mr. Z. Kaluba  
 
- How to Run
-1. Download the repository or clone it:
-   ```bash
-   git clone https://github.com/<your-username>/ICS-Quadratic-Grader-Cascious.git
+---
 
-STUDENT INFORMATION
-NAME:           CASCIOUS NYAMBE
-S/N:            202409245
-PROGRAM:        COMPUTER SCIENCE
-YEAR OF STUDY:  2ND  
+# Quadratic Solver & Grade Calculator
+
+This web application solves quadratic equations and converts scores to grades.
+
+## Features
+- *Quadratic Equation Solver*: Solves equations of the form ax² + bx + c = 0
+- *Grade Calculator*: Converts scores (0-100) to letter grades
+
+## How to Use
+1. Download the index.html file
+2. Double-click it to open in any web browser
+3. Use the quadratic solver or grade calculator
+
+## Grading Scale
+- A+ (85-100)
+- A (75-84) 
+- B+ (65-74)
+- B (60-64)
+- C+ (55-59)
+- C (50-54)
+- D (0-49)
